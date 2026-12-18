@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3학년 2반 투표</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <div class="eyebrow">3학년 2반</div>
+        <h1 class="title">우리반 투표</h1>
+      </div>
+      <button class="help-btn" id="helpBtn">? 사용법</button>
+    </header>
+
+    <!-- 1. 로그인 -->
+    <section id="sLogin" class="screen on">
+      <p class="lead">학번과 이름을 입력해 주세요</p>
+      <div class="field">
+        <label for="inId">학번 (4자리)</label>
+        <input id="inId" type="tel" inputmode="numeric" maxlength="4" placeholder="예) 3205" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="inName">이름</label>
+        <input id="inName" type="text" placeholder="예) 홍길동" autocomplete="off">
+      </div>
+      <p class="err" id="loginErr"></p>
+    </section>
+
+    <!-- 2. 비밀번호 -->
+    <section id="sPw" class="screen">
+      <p class="lead" id="pwTitle"></p>
+      <p class="sub" id="pwSub"></p>
+      <div class="field">
+        <input id="inPw" class="pw-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off">
+      </div>
+      <div class="field" id="pw2Wrap">
+        <label for="inPw2">한 번 더 입력</label>
+        <input id="inPw2" class="pw-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off">
+      </div>
+      <p class="err" id="pwErr"></p>
+      <p class="hint" id="pwForgot">🔑 비밀번호를 잊었다면 선생님께 말해 주세요.</p>
+    </section>
+
+    <!-- 3. 투표 -->
+    <section id="sVote" class="screen">
+      <div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="step-label" id="stepLabel"></div>
+      <div id="qBox"></div>
+    </section>
+
+    <!-- 4. 완료 + 공개 결과 -->
+    <section id="sDone" class="screen">
+      <div class="done-head">
+        <div class="big-emoji" id="doneEmoji">🎉</div>
+        <h2 id="doneTitle">투표 완료!</h2>
+        <p class="sub" id="doneSub"></p>
+      </div>
+      <div class="pub-count" id="pubCount"></div>
+      <div class="card">
+        <h3>🍔 메뉴 결과</h3>
+        <div id="pubMenu"></div>
+      </div>
+      <div class="card">
+        <h3>📅 날짜 결과 <small>(여러 개 선택)</small></h3>
+        <div id="pubDate"></div>
+      </div>
+      <p class="hint center">🏅 우정상·선행상 결과는 선생님만 볼 수 있어요.</p>
+    </section>
+  </div>
+
+  <div class="bottom" id="bottomBar"></div>
+
+  <!-- 사용법 -->
+  <div class="modal-bg" id="helpModal">
+    <div class="modal">
+      <h3>? 사용법</h3>
+      <ul class="help-list">
+        <li>🙋 학번 + 이름 입력</li>
+        <li>🔑 처음엔 비밀번호 4자리 만들기</li>
+        <li>👆 질문 4개 → 하나씩 누르기</li>
+        <li>📤 마지막에 제출하기</li>
+        <li>✏️ 고치고 싶으면 다시 들어와서 수정</li>
+        <li>🔒 누가 누구를 골랐는지는 비밀!</li>
+      </ul>
+      <button class="btn primary full" data-close>알겠어요</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/vote-steps.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>
